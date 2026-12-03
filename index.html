@@ -297,6 +297,31 @@
     ::-webkit-scrollbar-track { background:transparent; }
     ::-webkit-scrollbar-thumb { background:var(--bdr); border-radius:3px; }
     ::-webkit-scrollbar-thumb:hover { background:var(--t2); }
+
+    /* ─── PHONE / NARROW ─────────────────────────────────────────────── */
+    @media (max-width:760px) {
+      /* Page scrolls normally; panels stack */
+      body { height:auto; min-height:100vh; min-height:100dvh; overflow:visible; }
+      main { display:block; overflow:visible; }
+      .lpanel { border-right:none; border-bottom:1px solid var(--bdr); overflow:visible; }
+      .rpanel { overflow:visible; }
+
+      /* Header: brand row, then a full-width row of actions */
+      header { flex-wrap:wrap; gap:8px; padding:8px 12px; position:sticky; top:0; }
+      .logo { gap:9px; min-width:0; }
+      .logo > div:not(.logo-pulse):not(.status-pill) { min-width:0; }
+      .hdr-right { width:100%; gap:6px; }
+      .hdr-right > .preset-wrap, .hdr-right > .btn { flex:1 1 0; }
+      .hdr-right .btn { width:100%; justify-content:center; min-height:36px; padding:0 6px; }
+      .preset-menu { left:0; right:auto; width:min(280px, calc(100vw - 24px)); }
+
+      /* Bigger touch targets and no iOS zoom-on-focus */
+      .fchip { min-height:36px; min-width:40px; }
+      textarea.field { font-size:16px; }
+    }
+    @media (max-width:640px) {
+      .logo-sub, .status-pill { display:none; }
+    }
   </style>
 </head>
 <body>
